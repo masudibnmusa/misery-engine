@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="530" viewBox="0 0 1280 530" role="img" aria-labelledby="t d">
+  <title id="t">How Misery Engine works</title>
+  <desc id="d">A loop: you try to book a slot, the engine observes your behaviour, the bandit picks the next annoyance, then measures your misery reward and feeds it back. When the booking completes, you get the Frustration Autopsy.</desc>
+  <style>
+    svg {
+      /* primitive tokens: same palette as the banner and css/base.css */
+      --ink-950: #100e19; --white: #ffffff;
+      --indigo-300: #9d9aff; --indigo-400: #8f8cff; --indigo-600: #3b38d1;
+      --red-400: #ff7a6e; --red-500: #e0453a;
+      --gray-300: #bdb9cc; --gray-100: #e6e4f2;
+      /* semantic tokens */
+      --bg: var(--ink-950);
+      --surface: rgb(255 255 255 / .06);
+      --border: rgb(255 255 255 / .14);
+      --text: var(--white);
+      --muted: var(--gray-300);
+      --accent: var(--indigo-400);
+      --accent-strong: var(--indigo-600);
+      --danger: var(--red-400);
+      /* component tokens */
+      --node-bg: var(--surface);
+      --node-border: var(--border);
+      --node-active-border: var(--accent);
+      --edge: var(--accent);
+      --pulse: var(--indigo-300);
+      --autopsy-border: var(--danger);
+      --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    text { font-family: var(--font); }
+    .bg { fill: var(--bg); }
+    .node rect { fill: var(--node-bg); stroke: var(--node-border); stroke-width: 1.5; }
+    .node .lit { fill: none; stroke: var(--node-active-border); stroke-width: 2.5; opacity: 0; animation: lit 5s ease-out infinite; }
+    .h { fill: var(--text); font-size: 19px; font-weight: 700; }
+    .s { fill: var(--muted); font-size: 13.5px; }
+    .k { fill: var(--accent); font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+    .edge { fill: none; stroke: var(--edge); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 7 9; animation: march 1s linear infinite; }
+    .edge.exit { stroke: var(--danger); }
+    .head { fill: var(--edge); }
+    .head.exit { fill: var(--danger); }
+    .pulse { fill: var(--pulse); }
+    .autopsy rect { fill: rgb(224 69 58 / .1); stroke: var(--autopsy-border); stroke-width: 1.5; }
+    .autopsy .ring { fill: none; stroke: var(--autopsy-border); stroke-width: 2; transform-box: fill-box; transform-origin: center; animation: ring 2.5s ease-out infinite; }
+    .note { fill: var(--muted); font-size: 13px; font-style: italic; }
+    .exitlbl { fill: var(--danger); font-size: 13px; font-weight: 600; }
+    @keyframes lit { 0% { opacity: 1 } 22% { opacity: 0 } 100% { opacity: 0 } }
+    @keyframes march { to { stroke-dashoffset: -32 } }
+    @keyframes ring { 0% { opacity: .8; transform: scale(1) } 100% { opacity: 0; transform: scale(1.12, 1.35) } }
+    @media (prefers-reduced-motion: reduce) { .edge, .node .lit, .autopsy .ring { animation: none } .pulsegrp { display: none } }
+  </style>
+  <defs>
+    <radialGradient id="glow" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#4f4cf0" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#4f4cf0" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="blur" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5"/></filter>
+    <marker id="arr" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker>
+    <marker id="arrX" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head exit" d="M0 0L10 5L0 10z"/></marker>
+    <path id="loop" d="M320 88H960V278H320Z"/>
+  </defs>
+
+  <rect class="bg" width="1280" height="530"/>
+  <rect width="1280" height="530" fill="url(#grid)"/>
+  <ellipse cx="640" cy="190" rx="520" ry="230" fill="url(#glow)"/>
+
+  <!-- edges -->
+  <path class="edge" d="M454 88H504" marker-end="url(#arr)"/>
+  <path class="edge" d="M774 88H824" marker-end="url(#arr)"/>
+  <path class="edge" d="M960 140V278H786" marker-end="url(#arr)"/>
+  <path class="edge" d="M496 278H320V146" marker-end="url(#arr)"/>
+  <path class="edge exit" d="M640 330V390" marker-end="url(#arrX)"/>
+
+  <!-- pulse travelling the loop (hidden under nodes, visible on edges) -->
+  <g class="pulsegrp">
+    <circle class="pulse" r="9" filter="url(#blur)"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+    <circle class="pulse" r="4.5"><animateMotion dur="5s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle>
+  </g>
+
+  <!-- loop caption -->
+  <text class="k" x="640" y="176" text-anchor="middle">↻ EVERY HOOK</text>
+  <text class="note" x="640" y="198" text-anchor="middle">tactics that hurt you more get picked more often</text>
+
+  <!-- nodes: animation-delay = where the pulse reaches each node on the 5s loop -->
+  <g class="node">
+    <rect x="190" y="36" width="260" height="104" rx="14"/>
+    <rect class="lit" x="190" y="36" width="260" height="104" rx="14"/>
+    <text class="k" x="210" y="66">01 · YOU</text>
+    <text class="h" x="210" y="94">🗓️ Try to book a slot</text>
+    <text class="s" x="210" y="118">date · time · name · confirm</text>
+  </g>
+  <g class="node">
+    <rect x="510" y="36" width="260" height="104" rx="14"/>
+    <rect class="lit" x="510" y="36" width="260" height="104" rx="14" style="animation-delay:.96s"/>
+    <text class="k" x="530" y="66">02 · TRACKER</text>
+    <text class="h" x="530" y="94">👁️ Observes behaviour</text>
+    <text class="s" x="530" y="118">rage clicks · hesitation · misclicks</text>
+  </g>
+  <g class="node">
+    <rect x="830" y="36" width="260" height="104" rx="14"/>
+    <rect class="lit" x="830" y="36" width="260" height="104" rx="14" style="animation-delay:1.93s"/>
+    <text class="k" x="850" y="66">03 · BANDIT</text>
+    <text class="h" x="850" y="94">🎰 Picks an annoyance</text>
+    <text class="s" x="850" y="118">Thompson Sampling · 8 tactics</text>
+  </g>
+  <g class="node">
+    <rect x="500" y="226" width="280" height="104" rx="14"/>
+    <rect class="lit" x="500" y="226" width="280" height="104" rx="14" style="animation-delay:3.46s"/>
+    <text class="k" x="520" y="256">04 · REWARD</text>
+    <text class="h" x="520" y="284">📉 Measures your misery</text>
+    <text class="s" x="520" y="308">score ∈ [0, 1] → α, β update</text>
+  </g>
+
+  <!-- exit -->
+  <text class="exitlbl" x="656" y="366">booking completes</text>
+  <g class="autopsy">
+    <rect class="ring" x="440" y="398" width="400" height="96" rx="14"/>
+    <rect x="440" y="398" width="400" height="96" rx="14"/>
+    <text class="k" x="640" y="428" text-anchor="middle" style="fill:var(--danger)">05 · THE REVEAL</text>
+    <text class="h" x="640" y="456" text-anchor="middle">🩺 Frustration Autopsy</text>
+    <text class="s" x="640" y="478" text-anchor="middle">which tricks beat you, and which UX rule each broke</text>
+  </g>
+</svg>

@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="320" viewBox="0 0 1280 320" role="img" aria-labelledby="t d">
+  <title id="t">Misery Engine</title>
+  <desc id="d">Animated banner: a cursor chases a Confirm button that keeps dodging away, a progress bar hits 99% then drops back, and the name field fades out. Machine learning that makes your experience worse, personally, for you.</desc>
+  <style>
+    text { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif; }
+    .a { transform-box: fill-box; animation-duration: 6s; animation-iteration-count: infinite; animation-timing-function: cubic-bezier(.3,.7,.2,1); }
+    .btn { animation-name: dodge; }
+    .cur { animation-name: chase; animation-timing-function: ease-in-out; }
+    .lines { animation-name: blink; }
+    .chip { transform-origin: center; animation-name: pop; }
+    .bar { transform-origin: left center; animation-name: liar; animation-timing-function: ease-out; }
+    .name { animation-name: amnesia; animation-timing-function: linear; }
+    .glow { transform-origin: center; animation: breathe 5s ease-in-out infinite alternate; }
+    @keyframes dodge { 0%,28% { transform: translateX(0) } 34%,62% { transform: translateX(76px) } 68%,86% { transform: translateX(-112px) } 96%,100% { transform: translateX(0) } }
+    @keyframes chase { 0% { transform: translate(0,0) } 30% { transform: translate(64px,-4px) } 62% { transform: translate(150px,2px) } 66% { transform: translate(152px,0) } 86% { transform: translate(40px,4px) } 100% { transform: translate(0,0) } }
+    @keyframes blink { 0%,29%,40%,65%,76%,100% { opacity: 0 } 31%,67% { opacity: .9 } }
+    @keyframes pop { 0%,36% { transform: scale(0) rotate(0) } 42% { transform: scale(1.08) rotate(4deg) } 46%,88% { transform: scale(1) rotate(4deg) } 94%,100% { transform: scale(0) rotate(0) } }
+    @keyframes liar { 0% { transform: scaleX(.05) } 38% { transform: scaleX(.99) } 44% { transform: scaleX(.4) } 76% { transform: scaleX(.99) } 82%,100% { transform: scaleX(.4) } }
+    @keyframes amnesia { 0%,48% { opacity: 1 } 60%,92% { opacity: 0 } 100% { opacity: 1 } }
+    @keyframes breathe { from { opacity: .55; transform: scale(1) } to { opacity: .9; transform: scale(1.12) } }
+    @media (prefers-reduced-motion: reduce) { .a, .glow { animation: none } }
+  </style>
+  <defs>
+    <radialGradient id="g1" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#4f4cf0" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#4f4cf0" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#e0453a" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#e0453a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="title" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#b9b6ff"/>
+    </linearGradient>
+    <linearGradient id="barFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3b38d1"/>
+      <stop offset="1" stop-color="#8f8cff"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M32 0H0V32" fill="none" stroke="#fff" stroke-opacity=".045"/>
+    </pattern>
+    <filter id="sh" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000" flood-opacity=".45"/>
+    </filter>
+    <filter id="btnGlow" x="-40%" y="-80%" width="180%" height="260%">
+      <feDropShadow dx="0" dy="6" stdDeviation="9" flood-color="#5a57ff" flood-opacity=".7"/>
+    </filter>
+  </defs>
+
+  <!-- background -->
+  <rect width="1280" height="320" fill="#100e19"/>
+  <rect width="1280" height="320" fill="url(#grid)"/>
+  <ellipse class="glow" cx="990" cy="170" rx="380" ry="230" fill="url(#g1)"/>
+  <ellipse cx="120" cy="20" rx="300" ry="160" fill="url(#g2)"/>
+
+  <!-- left: wordmark -->
+  <text x="96" y="84" font-size="14" font-weight="700" letter-spacing="3" fill="#ff7a6e">THE REVERSE HACKATHON · DIU DEV MEETUP 2026</text>
+  <text x="92" y="160" font-size="78" font-weight="800" letter-spacing="-2.5" fill="url(#title)">Misery Engine</text>
+  <text x="96" y="202" font-size="21" fill="#bdb9cc">Machine learning that makes your experience worse —</text>
+  <text x="96" y="232" font-size="21" fill="#bdb9cc"><tspan font-weight="700" fill="#9d9aff">personally</tspan>, for you.</text>
+
+  <!-- feature pills -->
+  <g font-size="13" font-weight="600" fill="#e6e4f2">
+    <rect x="96" y="256" width="174" height="30" rx="15" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="183" y="276" text-anchor="middle">😈 8 dark-UX tactics</text>
+    <rect x="280" y="256" width="186" height="30" rx="15" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="373" y="276" text-anchor="middle">🎰 Thompson Sampling</text>
+    <rect x="476" y="256" width="200" height="30" rx="15" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
+    <text x="576" y="276" text-anchor="middle">🔒 0 bytes leave the tab</text>
+  </g>
+
+  <!-- right: booking card -->
+  <g transform="rotate(-2.5 980 165)">
+    <rect x="800" y="40" width="360" height="250" rx="16" fill="#fff" filter="url(#sh)"/>
+    <text x="828" y="78" font-size="17" font-weight="700" fill="#1c1a21">Book a meeting</text>
+    <g font-size="13" font-weight="600">
+      <rect x="828" y="94" width="92" height="34" rx="9" fill="#e9e7f2"/><text x="874" y="116" text-anchor="middle" fill="#26242e">09:00</text>
+      <rect x="930" y="94" width="92" height="34" rx="9" fill="#3b38d1"/><text x="976" y="116" text-anchor="middle" fill="#fff">10:30</text>
+      <rect x="1032" y="94" width="100" height="34" rx="9" fill="#e9e7f2"/><text x="1082" y="116" text-anchor="middle" fill="#26242e">14:00</text>
+    </g>
+
+    <!-- Amnesia Form -->
+    <rect x="828" y="140" width="304" height="34" rx="9" fill="#fff" stroke="#d8d2c8"/>
+    <text class="a name" x="842" y="162" font-size="14" fill="#1c1a21">Your name</text>
+
+    <!-- Liar Loader -->
+    <text x="828" y="196" font-size="12" font-weight="600" fill="#5b5765">Almost there…</text>
+    <rect x="828" y="204" width="304" height="8" rx="4" fill="#ece9f4"/>
+    <rect class="a bar" x="828" y="204" width="304" height="8" rx="4" fill="url(#barFill)"/>
+
+    <!-- Drifting Button -->
+    <g class="a btn">
+      <rect x="930" y="228" width="134" height="44" rx="11" fill="#3b38d1" filter="url(#btnGlow)"/>
+      <text x="997" y="256" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">Confirm</text>
+      <g class="a lines" stroke="#8f8cff" stroke-width="3" stroke-linecap="round">
+        <path d="M908 238h-18"/><path d="M912 250h-28"/><path d="M908 262h-14"/>
+      </g>
+    </g>
+
+    <!-- cursor -->
+    <g class="a cur">
+      <path d="M884 252v26l7-6 5 11 5-2-5-11h9z" fill="#1c1a21" stroke="#fff" stroke-width="2" stroke-linejoin="round"/>
+    </g>
+  </g>
+
+  <!-- Confirmation Spiral -->
+  <g class="a chip">
+    <rect x="1036" y="14" width="172" height="40" rx="20" fill="#e0453a"/>
+    <text x="1122" y="40" font-size="15" font-weight="700" text-anchor="middle" fill="#fff">Really sure? 🤨</text>
+  </g>
+</svg>
