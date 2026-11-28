@@ -1,0 +1,16 @@
+{
+  "name": "misery-engine",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx serve .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "jsdom": "^25",
+    "prettier": "^3",
+    "vitest": "^2"
+  }
+}
