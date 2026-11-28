@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Misery Engine</title>
+    <meta name="description" content="A booking app that uses machine learning to frustrate you — then explains everything it did." />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/booking.css" />
+    <link rel="stylesheet" href="css/dialogs.css" />
+    <link rel="stylesheet" href="css/autopsy.css" />
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <main id="app">
+      <section id="intro" class="screen" aria-labelledby="intro-title">
+        <div class="card intro-card">
+          <p class="eyebrow">A booking app that's bad on purpose</p>
+          <h1 id="intro-title" tabindex="-1">Misery Engine</h1>
+          <p>While you book a meeting, it watches <strong>how</strong> you use it and learns which annoyances work best on you.</p>
+          <p class="intro-label">What it observes:</p>
+          <ul class="observed">
+            <li>Click speed and click accuracy</li>
+            <li>Cursor movement and scrolling</li>
+            <li>Pauses and hesitation</li>
+            <li>Frustrated clicks, misclicks, and undoing choices</li>
+          </ul>
+          <p>
+            <strong>Nothing is saved or sent anywhere.</strong> Everything stays in this browser tab and disappears when you close it. The booking is fake. You
+            can leave any time with “Skip to the good version”.
+          </p>
+          <label class="mercy-toggle">
+            <input type="checkbox" id="mercy-toggle" />
+            <span>Mercy Mode <span class="muted">(no moving or shrinking things)</span></span>
+          </label>
+          <button type="button" id="start-btn" class="btn btn-primary btn-large">Start</button>
+        </div>
+      </section>
+
+      <section id="booking-screen" class="screen" hidden>
+        <a id="skip-link" href="#good" hidden>Skip to the good version</a>
+        <span id="mercy-indicator" class="badge" hidden>Mercy Mode</span>
+        <div id="booking-card" class="card">
+          <h1 class="card-title">Book a meeting</h1>
+          <p id="instructions" tabindex="-1">Book a 30-minute meeting. Pick a date, pick a time, tell us your name.</p>
+          <fieldset>
+            <legend>Date</legend>
+            <div id="date-grid" class="date-grid"></div>
+          </fieldset>
+          <fieldset>
+            <legend>Time</legend>
+            <div id="slot-grid" class="slot-grid"></div>
+          </fieldset>
+          <label id="name-label" class="field-label" for="name-input">Your name</label>
+          <input id="name-input" type="text" maxlength="40" autocomplete="off" aria-describedby="name-error" />
+          <p id="name-error" class="field-error" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="confirm-btn" class="btn btn-primary btn-large">Confirm booking</button>
+            <button type="button" id="decoy-btn" class="btn btn-primary btn-large" hidden>Continue →</button>
+          </div>
+          <div id="progress" role="progressbar" aria-label="Booking progress" aria-valuemin="0" aria-valuemax="100" hidden>
+            <div class="progress-track"><div id="progress-bar"></div></div>
+            <span id="progress-label"></span>
+          </div>
+          <p id="success-msg" aria-live="polite" hidden></p>
+        </div>
+        <div id="toast" aria-live="polite"></div>
+        <div id="dialog-root"></div>
+      </section>
+
+      <section id="autopsy" aria-labelledby="autopsy-title" hidden></section>
+      <section id="good" class="screen" hidden></section>
+    </main>
+    <noscript><p class="noscript">Misery Engine needs JavaScript. Ironically, that's the only thing that isn't frustrating on purpose.</p></noscript>
+  </body>
+</html>

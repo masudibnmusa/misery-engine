@@ -1,0 +1,6 @@
+node_modules/
+.env
+.vercel/
+coverage/
+playwright-report/
+test-results/
