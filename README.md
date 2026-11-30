@@ -150,7 +150,7 @@ misery = 0.30·rage + 0.20·hesitation + 0.20·backtrack + 0.15·misclick + 0.15
 
 - **Strategy:** Thompson Sampling with an ε-greedy fallback (ε = 0.1). Each tactic keeps a Beta(α, β) distribution, starting at Beta(1, 1). To choose, the engine samples θ from each eligible tactic's distribution and fires the highest. After scoring, it updates with the continuous reward: `α += misery`, `β += 1 − misery`. This naturally balances **exploration** (trying new tactics) and **exploitation** (using what works).
 - **Unpredictability:** Ambient hooks only fire 60% of the time (Confirm-pipeline hooks 85%), with a 3.5 s cooldown between ambient tactics.
-- **Implementation:** Gamma sampling by Marsaglia–Tsang and a seedable `mulberry32` PRNG, all hand-written with no libraries.
+- **Implementation:** Gamma sampling by Marsaglia–Tsang and a seedable `mulberry32` PRNG, all implemented from scratch with no libraries.
 
 Because the model is trained **per session, per user**, a fast clicker and a careful reader receive genuinely different experiences. Nothing carries over between sessions.
 
@@ -411,12 +411,14 @@ In line with the hackathon rules, significant use of AI tools and external resou
 
 ### AI tools used
 
+> **💡 The idea and core design are the author's own. The code was written by an AI coding assistant, based on that design.**
+
 | Tool | How it was used |
 |---|---|
-| AI coding assistant | Brainstorming the concept, and help with parts of the code: suggestions, debugging and test cases. The core design (the tactics, the reward function and the bandit) was written by the author. |
-| AI coding assistant | Drafting and editing this README, and building its visuals: the animated banner, the "How It Works" diagram and the badges |
+| Claude | **Writing the code**, including debugging and test cases. Also used for brainstorming around the author's idea. |
+| Chatgpt | Drafting and editing this README, and building its visuals: the animated banner, the "How It Works" diagram and the badges |
 
-*All AI-assisted code was reviewed, integrated and tested by the author, who understands and can explain every part of it.*
+*All AI-written code was reviewed, integrated and tested by the author, who understands and can explain every part of it.*
 
 ### Third-party resources
 
@@ -425,7 +427,7 @@ In line with the hackathon rules, significant use of AI tools and external resou
 | Jakob Nielsen's 10 Usability Heuristics | Reference for the violated principles | — (reference only) |
 | WCAG 2.2 | Accessibility reference (SC 1.4.4 Resize Text, reduced motion) | — (reference only) |
 | Fitts's Law and Don Norman's affordances and signifiers | Reference for the Drifting Button and Fake Disabled tactics | — (reference only) |
-| Marsaglia–Tsang gamma sampling and the `mulberry32` PRNG | Published algorithms, re-implemented by hand in `js/util/` | Public algorithms |
+| Marsaglia–Tsang gamma sampling and the `mulberry32` PRNG | Published algorithms, re-implemented without libraries in `js/util/` | Public algorithms |
 | [Vitest](https://vitest.dev), [jsdom](https://github.com/jsdom/jsdom), [Prettier](https://prettier.io) | Dev-only testing and formatting; not shipped to the browser | MIT |
 | [shields.io](https://shields.io) | Some README badges | CC0 |
 | System fonts and emoji | All UI text; no web fonts, icon packs or images are loaded | — |
