@@ -67,7 +67,7 @@
     <rect x="280" y="256" width="186" height="30" rx="15" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
     <text x="373" y="276" text-anchor="middle">🎰 Thompson Sampling</text>
     <rect x="476" y="256" width="200" height="30" rx="15" fill="#fff" fill-opacity=".07" stroke="#fff" stroke-opacity=".14"/>
-    <text x="576" y="276" text-anchor="middle">🔒 0 bytes leave the tab</text>
+    <text x="576" y="276" text-anchor="middle">🔒 No browser storage</text>
   </g>
 
   <!-- right: booking card -->

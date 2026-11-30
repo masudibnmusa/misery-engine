@@ -17,7 +17,7 @@
   <img alt="No build step" src="https://img.shields.io/badge/build%20step-none-3b38d1?style=flat-square">
   <img alt="Thompson Sampling bandit" src="https://img.shields.io/badge/ML-Thompson%20Sampling-8f8cff?style=flat-square">
   <img alt="Tested with Vitest" src="https://img.shields.io/badge/tested%20with-Vitest-6e9f18?style=flat-square&logo=vitest&logoColor=white">
-  <img alt="Privacy: no data leaves the browser" src="https://img.shields.io/badge/privacy-0%20bytes%20leave%20the%20tab-12663f?style=flat-square">
+  <img alt="Privacy: no browser storage" src="https://img.shields.io/badge/privacy-no%20browser%20storage-12663f?style=flat-square">
   <img alt="Accessibility: keyboard, touch, reduced motion" src="https://img.shields.io/badge/a11y-keyboard%20%C2%B7%20touch%20%C2%B7%20reduced%20motion-12663f?style=flat-square">
 </p>
 
@@ -210,7 +210,7 @@ It times you and shows the contrast — *"Done in 6.2 s. The evil version took y
 Frustration is the feature; harm is not.
 
 - ✅ **No real-world actions.** Bookings are mock bookings. No real calendars, emails, or payments are touched.
-- ✅ **No data leaves your browser.** All behavioural signals are kept in memory for the current session only. No `localStorage`, `sessionStorage`, IndexedDB, cookies, or analytics. With AI taunts off (the default), the app makes **zero** network requests after load. A test scans the code to enforce this.
+- ✅ **Raw behaviour never leaves your browser.** All behavioural signals are kept in memory for the current session only. No `localStorage`, `sessionStorage`, IndexedDB, cookies, or analytics. With AI taunts on (the default), the app sends only the tactic ID and your profile label (worked out from your behaviour, e.g. `speedrunner`) to `/api/taunt`, at most once per tactic per page load. If a key is set, the server passes the tactic name and profile label to the configured AI provider. Set `USE_LLM_TAUNTS: false` for **zero** network requests after load. Tests check the request data and scan the code for storage and network use.
 - ✅ **Minimal personal data.** The form only asks for a display name, which never leaves the page.
 - ✅ **Disclosed upfront.** A notice on the start screen explains what the engine observes and why.
 - ✅ **Always an exit.** A small "Skip to the good version" link is on screen throughout the booking, works on the first click, and no tactic touches it.
@@ -228,7 +228,7 @@ Frustration is the feature; harm is not.
 | Learning engine | Custom Thompson Sampling bandit (JavaScript, runs in-browser) |
 | Behaviour tracking | Native DOM events (`pointermove`, `click`, `keydown`, `input`, `scroll`, focus) |
 | Types | JSDoc + `// @ts-check`, no build step |
-| Optional AI taunts | Vercel serverless function calling an LLM with native `fetch` (scripted lines are the default) |
+| Optional AI taunts | Vercel serverless function calling the Gemini API (or an OpenAI-compatible one) with native `fetch` (on by default; scripted lines are the fallback) |
 | Tests (dev only) | Vitest + jsdom |
 | Hosting | Vercel / Netlify / GitHub Pages |
 
@@ -284,7 +284,7 @@ misery-engine/
 - Any modern browser (Chrome, Firefox, Edge, Safari)
 - [Node.js](https://nodejs.org/) 18+ *(only needed for the optional AI taunts or local dev server)*
 
-### Option A — Quick start (no AI, no install)
+### Option A — Quick start (scripted taunts, no API key)
 
 ```bash
 git clone https://github.com/masudibnmusa/misery-engine.git
@@ -294,22 +294,23 @@ npm run dev        # same as: npx serve .
 
 Then open `http://localhost:3000`.
 
+> AI taunts are on by default, but this server can't run `/api/taunt`. Those requests fail and the app uses scripted taunts.
+
 > Opening `index.html` directly won't work: browsers block ES modules over `file://`, so use a local server.
 
 ### Option B — With optional AI taunts
 
-1. Set `USE_LLM_TAUNTS: true` in `js/config.js` (it's `false` by default).
-2. Then:
+`USE_LLM_TAUNTS` is already `true` in `js/config.js`, so you only need a key and a server that can run `/api/taunt`:
 
 ```bash
-cp .env.example .env        # then add your API key
+cp .env.example .env        # then add your Gemini API key
 npm install -g vercel
 vercel dev
 ```
 
 Open the URL shown in your terminal (usually `http://localhost:3000`).
 
-The browser only ever sends `{ tacticId, profile }` to `/api/taunt` — never your name or behaviour. If the call fails, is slow (> 2.5 s), or no key is set, the app uses scripted taunts. **All core functionality works without AI.**
+The browser only ever sends `{ tacticId, profile }` to `/api/taunt` — never your name or raw behaviour. The profile is a label worked out from your behaviour. If the call fails, is slow (> 2.5 s), or no key is set, the app uses scripted taunts. **All core functionality works without AI.**
 
 ---
 
@@ -340,7 +341,7 @@ The suite (Vitest + jsdom) covers:
 - **Autopsy:** sorting, most effective / runner-up, multiplier, empty sessions
 - **All eight tactics:** exact DOM restore on cleanup and abort, metadata, never touching the skip link
 - **Engine:** caps, Mercy Mode, escape hatch (timeout and rage limit), force fire
-- **End-to-end** against the real app: keyboard-only booking through to the autopsy and Good Version, the skip link, the debug escape hatch, and a scan proving no storage or network use
+- **End-to-end** against the real app: keyboard-only booking through to the autopsy and Good Version, the skip link, the debug escape hatch, and checks that taunt requests contain only the tactic and profile, and a scan for storage and network use outside the taunt module
 
 `npm run format` runs Prettier.
 
@@ -353,12 +354,12 @@ Only required for the optional AI taunt feature. See `.env.example`:
 | Variable | Purpose |
 |---|---|
 | `LLM_API_KEY` | API key, read only on the server in `api/taunt.js` — never shipped to the browser |
-| `LLM_PROVIDER` | `anthropic` (default) or `openai-compatible` |
-| `LLM_MODEL` | Model id. Defaults to `claude-opus-5-5` for Anthropic; required for OpenAI-compatible providers |
+| `LLM_PROVIDER` | `gemini` (default) or `openai-compatible` |
+| `LLM_MODEL` | Model id. Defaults to `gemini-3.5-flash-lite` for Gemini; required for OpenAI-compatible providers |
 | `LLM_BASE_URL` | Base URL, only for OpenAI-compatible providers |
 | `LLM_TIMEOUT_MS` | Documentation only; the client's 2.5 s timeout lives in `js/config.js` |
 
-The feature also needs `USE_LLM_TAUNTS: true` in `js/config.js`.
+The feature also needs `USE_LLM_TAUNTS: true` in `js/config.js` (the default).
 
 
 ---

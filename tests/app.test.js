@@ -52,7 +52,7 @@ afterEach(() => vi.useRealTimers());
 
 describe('app', () => {
   it('starts on the intro and completes a full booking by keyboard; autopsy and good version render', async () => {
-    await boot();
+    await boot('?debug=1&seed=99'); // seeded so tactics reliably fire
     expect(visible('intro')).toBe(true);
     expect(visible('booking-screen')).toBe(false);
     $('#start-btn').click();
@@ -67,8 +67,14 @@ describe('app', () => {
     expect($('#autopsy').textContent).toMatch(/Most effective weapon|escaped before the engine/);
     expect(visible('skip-link')).toBe(false);
 
-    // Privacy: zero network requests with LLM off; nothing stored.
-    expect(fetchSpy).not.toHaveBeenCalled();
+    // Privacy: only { tacticId, profile } is sent, at most once per tactic; nothing stored.
+    expect(fetchSpy).toHaveBeenCalled();
+    const sent = fetchSpy.mock.calls.map(([url, init]) => {
+      expect(url).toBe('/api/taunt');
+      return JSON.parse(init.body);
+    });
+    for (const body of sent) expect(Object.keys(body).sort()).toEqual(['profile', 'tacticId']);
+    expect(new Set(sent.map((b) => b.tacticId)).size).toBe(sent.length);
     expect(document.cookie).toBe('');
 
     $('[data-act="good"]').click();

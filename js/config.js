@@ -62,6 +62,6 @@ export const CONFIG = Object.freeze({
   WANDER_SCROLLS: 10,
 
   // Taunts
-  USE_LLM_TAUNTS: false,
+  USE_LLM_TAUNTS: true,
   LLM_TIMEOUT_MS: 2500,
 });
